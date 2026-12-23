@@ -8,6 +8,7 @@ dependencies = [
     "pydantic-settings",
     "sqlalchemy[asyncio]",
     "psycopg[binary]",
+    "alembic",
 ]
 
 [build-system]
