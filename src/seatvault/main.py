@@ -1,8 +1,6 @@
 from fastapi import FastAPI
 
+from seatvault.routes import system
+
 app = FastAPI(title="SeatVault")
-
-
-@app.get("/healthz")
-async def healthz():
-    return {"status": "ok"}
+app.include_router(system.router)
