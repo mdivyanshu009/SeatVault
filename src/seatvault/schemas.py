@@ -19,3 +19,11 @@ class EventOut(BaseModel):
     starts_at: AwareDatetime
     total_seats: int
     created_at: AwareDatetime
+
+class SeatOut(BaseModel):
+    id: UUID
+    section: str
+    row_label: str
+    seat_number: int
+    price_cents: int
+    status: str
