@@ -35,6 +35,7 @@ async def create_event(session: AsyncSession, data: EventCreate) -> Event:
     await session.refresh(event)
     return event
 
+
 ACTIVE_STATUSES = ("PENDING_PAYMENT", "CONFIRMED")
 
 

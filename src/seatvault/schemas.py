@@ -20,6 +20,7 @@ class EventOut(BaseModel):
     total_seats: int
     created_at: AwareDatetime
 
+
 class SeatOut(BaseModel):
     id: UUID
     section: str

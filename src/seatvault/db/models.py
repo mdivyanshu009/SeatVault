@@ -32,9 +32,7 @@ class Event(Base):
     venue: Mapped[str] = mapped_column(Text)
     starts_at: Mapped[datetime] = mapped_column(TIMESTAMPTZ)
     total_seats: Mapped[int] = mapped_column(Integer)
-    created_at: Mapped[datetime] = mapped_column(
-        TIMESTAMPTZ, server_default=func.now()
-    )
+    created_at: Mapped[datetime] = mapped_column(TIMESTAMPTZ, server_default=func.now())
 
 
 class Seat(Base):
@@ -74,9 +72,7 @@ class Booking(Base):
     total_cents: Mapped[int] = mapped_column(Integer)
     hold_expires_at: Mapped[datetime] = mapped_column(TIMESTAMPTZ)
     confirmed_at: Mapped[datetime | None] = mapped_column(TIMESTAMPTZ)
-    created_at: Mapped[datetime] = mapped_column(
-        TIMESTAMPTZ, server_default=func.now()
-    )
+    created_at: Mapped[datetime] = mapped_column(TIMESTAMPTZ, server_default=func.now())
 
 
 class BookingSeat(Base):
