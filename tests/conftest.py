@@ -2,7 +2,7 @@ import asyncio
 import os
 import subprocess
 import sys
-
+import uuid
 import psycopg
 import pytest
 from httpx import ASGITransport, AsyncClient
@@ -56,3 +56,41 @@ async def client(db):
     async with AsyncClient(transport=transport, base_url="http://test") as c:
         yield c
     app.dependency_overrides.clear()
+
+
+@pytest.fixture
+async def event(client):
+    resp = await client.post(
+        "/v1/events",
+        json={
+            "title": "Test Concert",
+            "venue": "Main Hall",
+            "starts_at": "2027-03-01T19:00:00+05:30",
+        },
+    )
+    return resp.json()
+
+
+@pytest.fixture
+def book_seat(db):
+    def book(event_id, row, number, status):
+        event_id = uuid.UUID(event_id)
+        booking_id = db.execute(
+            "insert into bookings"
+            " (id, event_id, user_id, status, total_cents, hold_expires_at)"
+            " values (gen_random_uuid(), %s, 'test-user', %s, 5000,"
+            " now() + interval '5 minutes') returning id",
+            (event_id, status),
+        ).fetchone()[0]
+        seat_id = db.execute(
+            "select id from seats"
+            " where event_id = %s and row_label = %s and seat_number = %s",
+            (event_id, row, number),
+        ).fetchone()[0]
+        db.execute(
+            "insert into booking_seats (booking_id, event_id, seat_id, status)"
+            " values (%s, %s, %s, %s)",
+            (booking_id, event_id, seat_id, status),
+        )
+
+    return book
