@@ -95,3 +95,21 @@ def book_seat(db):
         )
 
     return book
+
+
+@pytest.fixture
+async def seat_ids(client, event):
+    resp = await client.get(f"/v1/events/{event['id']}/seats")
+    return {f"{s['row_label']}{s['seat_number']}": s["id"] for s in resp.json()}
+
+
+@pytest.fixture
+def checkout(client, event):
+    async def do(user, seats):
+        return await client.post(
+            "/v1/bookings/checkout",
+            headers={"X-User-Id": user},
+            json={"event_id": event["id"], "seat_ids": seats},
+        )
+
+    return do
