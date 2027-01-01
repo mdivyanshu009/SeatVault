@@ -15,6 +15,14 @@ Needs Python 3.12+ and Docker.
 
 Open http://127.0.0.1:8000/docs.
 
+## Booking
+
+    POST /v1/bookings/checkout
+    X-User-Id: alice
+    {"event_id": "...", "seat_ids": ["...", "..."]}
+
+Returns 201 with the booking, or 409 if any seat is already taken.
+
 ## Tests
 
 Postgres has to be running (`docker compose up -d`). The tests use their own
@@ -31,7 +39,7 @@ Lint and format check:
 
 - [x] Events and seat grid, seat map from Postgres
 - [x] Tests and linting
-- [ ] Booking checkout with row locking
+- [x] Booking checkout with row locking
 - [ ] Redis seat holds
 - [ ] Payment webhooks, expiry, waitlist
 - [ ] Live seat map
